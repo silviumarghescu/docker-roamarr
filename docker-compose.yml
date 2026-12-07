@@ -12,7 +12,9 @@
 
 services:
   roamarr:
-    build: .
+    build:
+      context: .
+      network: host
     image: roamarr:latest
     container_name: roamarr
     restart: unless-stopped
