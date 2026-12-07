@@ -24,6 +24,7 @@ services:
       TZ: Europe/Zurich
       DATABASE_PATH: /data/roamarr-db
       BODY_SIZE_LIMIT: Infinity
+      ORIGIN: ${ORIGIN}
     volumes:
       - roamarr-data:/data
       - roamarr-secrets:/run/roamarr-secrets
