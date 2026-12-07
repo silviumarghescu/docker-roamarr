@@ -17,14 +17,11 @@ services:
     container_name: roamarr
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3333:3333"
     environment:
-      # Optional overrides. Omit them for secure generated values persisted separately.
-      # ROAMARR_SECRET: "base64-encoded-32-byte-value"
-      # DATABASE_USER: "roamarr"
-      # DATABASE_PASS: "strong-database-password"
-      # Public URL when behind a reverse proxy (recommended in production):
-      # ORIGIN: "https://roamarr.example.com"
+      TZ: Europe/Zurich
+      DATABASE_PATH: /data/roamarr-db
+      BODY_SIZE_LIMIT: Infinity
     volumes:
       - roamarr-data:/data
       - roamarr-secrets:/run/roamarr-secrets
