@@ -43,7 +43,7 @@ ARG ROAMARR_REF=v0.60.0
 FROM node:${NODE_VERSION}-trixie AS node
 
 # ---- build stage: fetch Roamarr and build the production bundle ------------
-FROM ubuntu:26.04 AS build
+FROM ubuntu:24.04 AS build
 ARG ROAMARR_REF
 ARG DEBIAN_FRONTEND=noninteractive
 COPY --from=node /usr/local /usr/local
@@ -61,7 +61,7 @@ RUN npm ci --no-audit --no-fund \
     && (npm prune --omit=dev --no-audit --no-fund || true)
 
 # ---- runtime stage: slim image with the built app ---------------------------
-FROM ubuntu:26.04 AS runtime
+FROM ubuntu:24.04 AS runtime
 ARG DEBIAN_FRONTEND=noninteractive
 COPY --from=node /usr/local /usr/local
 LABEL org.opencontainers.image.title="Roamarr" \
